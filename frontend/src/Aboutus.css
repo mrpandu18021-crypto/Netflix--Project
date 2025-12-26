@@ -1,0 +1,50 @@
+.about-container {
+  min-height: 100vh;
+  background-color: #000;
+  color: white;
+  padding: 100px 20px 40px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Main heading */
+.about-container h1 {
+  color: red;
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+/* Sub heading */
+.about-container h2 {
+  color: red;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* Paragraphs */
+.about-container p {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* List */
+.about-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px auto;
+}
+
+.about-container ul li {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* Tagline */
+.tagline {
+  margin-top: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #e50914;
+}
