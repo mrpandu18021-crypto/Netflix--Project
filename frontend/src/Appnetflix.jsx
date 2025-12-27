@@ -7,6 +7,8 @@ import Cart from './Cart'
 import Login from './Login'
 import AddMovie from './AddMovie'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Signup from "./Signup";
+
 
 const ProtectedRoute = ({ children }) => {
   const role = localStorage.getItem("role");
@@ -18,10 +20,12 @@ const Appnetflix = () => {
     <BrowserRouter>
       <Routes>
 
-        {/* Public Route */}
+         
         <Route path="/" element={<Login />} />
 
-        {/* Protected Routes */}
+        <Route path="/signup" element={<Signup />} />
+
+        
         <Route path="/home" element={
           <ProtectedRoute>
             <Home />

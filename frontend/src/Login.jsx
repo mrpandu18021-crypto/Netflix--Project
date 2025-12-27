@@ -3,53 +3,65 @@ import './Login.css';
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
-  const [ email, setEmail] = useState("");
-  const[ password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const navigate = useNavigate();
 
-  async function userLogin(e){
+  async function userLogin(e) {
     e.preventDefault();
+
     const response = await fetch("http://localhost:5000/login", {
       method: "POST",
-      headers:{
-        "Content-type" : "application/json"
+      headers: {
+        "Content-Type": "application/json"
       },
-      body: JSON.stringify({ email, password})
+      body: JSON.stringify({ email, password })
     });
+
     const data = await response.json();
-    console.log(data);
-    if(response.ok){
+
+    if (response.ok) {
+      localStorage.setItem("role", data.role);
       navigate("/home");
-      localStorage.setItem("role", data.role)
-    } else{
-      alert(data.error)
+    } else {
+      alert(data.error);
     }
   }
-
 
   return (
     <div className="login-page">
       <form className="login-form">
-        <h1>Login</h1>
+        <h1>Log In</h1>
 
         <input
           type="email"
-          placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
           type="password"
-          placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button type="submit" onClick={userLogin}>Login</button>
+        <button onClick={userLogin}>Log In</button>
+
+        
+        <p className="signup-text">
+          New to Netflix?
+          <span onClick={() => navigate("/signup")}> Sign up now.</span>
+        </p>
       </form>
     </div>
   );
 };
 
 export default Login;
+
 
 
 
